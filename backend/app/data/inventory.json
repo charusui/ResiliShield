@@ -1,0 +1,102 @@
+[
+  {
+    "id": "UNIT-001",
+    "type": "medical",
+    "name": "Manila Medical Response Team Alpha",
+    "lat": 14.5995,
+    "lon": 120.9842,
+    "status": "available",
+    "capacity": 4,
+    "description": "Paramedic unit with advanced life support"
+  },
+  {
+    "id": "UNIT-002",
+    "type": "medical",
+    "name": "Quezon City Medical Unit Bravo",
+    "lat": 14.6760,
+    "lon": 121.0437,
+    "status": "available",
+    "capacity": 2,
+    "description": "First responder medical team"
+  },
+  {
+    "id": "UNIT-003",
+    "type": "evacuation",
+    "name": "Rescue Boat Flotilla 1",
+    "lat": 14.5561,
+    "lon": 120.9822,
+    "status": "available",
+    "capacity": 20,
+    "description": "Motorized rubber boats for flood rescue"
+  },
+  {
+    "id": "UNIT-004",
+    "type": "evacuation",
+    "name": "NDRRMC Evacuation Bus 7",
+    "lat": 14.6420,
+    "lon": 121.0144,
+    "status": "available",
+    "capacity": 50,
+    "description": "Large capacity evacuation transport"
+  },
+  {
+    "id": "UNIT-005",
+    "type": "supply",
+    "name": "Makati Relief Supply Depot",
+    "lat": 14.5547,
+    "lon": 121.0244,
+    "status": "available",
+    "capacity": 500,
+    "description": "Food, water, and emergency supply cache"
+  },
+  {
+    "id": "UNIT-006",
+    "type": "supply",
+    "name": "Pasig Rescue Supply Truck A",
+    "lat": 14.5764,
+    "lon": 121.0851,
+    "status": "available",
+    "capacity": 100,
+    "description": "Mobile supply distribution unit"
+  },
+  {
+    "id": "UNIT-007",
+    "type": "medical",
+    "name": "Caloocan Emergency Clinic",
+    "lat": 14.6500,
+    "lon": 120.9667,
+    "status": "available",
+    "capacity": 15,
+    "description": "Field clinic with triage capacity"
+  },
+  {
+    "id": "UNIT-008",
+    "type": "evacuation",
+    "name": "Marikina Rescue Helicopter",
+    "lat": 14.6507,
+    "lon": 121.1029,
+    "status": "available",
+    "capacity": 8,
+    "description": "Search and rescue helicopter"
+  },
+  {
+    "id": "UNIT-009",
+    "type": "supply",
+    "name": "Taguig Water Purification Unit",
+    "lat": 14.5243,
+    "lon": 121.0794,
+    "status": "available",
+    "capacity": 200,
+    "description": "Emergency water purification and distribution"
+  },
+  {
+    "id": "UNIT-010",
+    "type": "medical",
+    "name": "Paranaque Ambulance Unit",
+    "lat": 14.4793,
+    "lon": 121.0198,
+    "status": "available",
+    "capacity": 2,
+    "description": "Advanced life support ambulance"
+  }
+]

@@ -1,0 +1,703 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   ResiliShield — Tactical EOC CAD Console Visual Identity
+   Designed for rapid operational scanning under extreme stress.
+   ============================================================================ */
+
+:root {
+  /* Matte Tactical Hardware Palette */
+  --eoc-canvas:       #111315;
+  --eoc-bezel:        #1a1d20;
+  --eoc-panel:        #15181b;
+  --eoc-raised:       #1f2328;
+  --eoc-input:        #0d0f11;
+
+  /* Structural Rules (No Shadows / No Gradients) */
+  --eoc-line:         #282f36;
+  --eoc-line-hi:      #3d4752;
+  --eoc-line-faint:   #1d2227;
+
+  /* Semantic Signal Architecture */
+  --signal-nominal:   #10b981; /* Verified / Secure / Available */
+  --signal-interlock: #f59e0b; /* Active Replanning / Validator Intervention */
+  --signal-hazard:    #dc2626; /* Life-Safety Critical / Active SOS / Depleted */
+
+  /* Operational Readout Typography Palette */
+  --text-readout:     #edf2f4; /* High-contrast primary readout (WCAG AAA) */
+  --text-secondary:   #94a3b8; /* Subdued operational values */
+  --text-muted:       #64748b; /* Section labels & field metadata */
+  --text-faint:       #475569; /* Timestamps & grid dividers */
+
+  /* Engineered Typography Architecture */
+  --font-sans: "Barlow Semi Condensed", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Precision Radii (No generic soft bubbles) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --transition: 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Base Reset & Hardware Enclosure Styling ────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--eoc-canvas);
+  color: var(--text-readout);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Accessibility: High-Contrast Focus Rings ───────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--text-readout) !important;
+  outline-offset: 2px !important;
+}
+
+/* ── Reduced Motion Respect (Life-Safety Priority) ──────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── App Shell & EOC Telemetry Bezel ────────────────────────────────────── */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.eoc-telemetry-bezel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 48px;
+  background: var(--eoc-bezel);
+  border-bottom: 1px solid var(--eoc-line);
+  flex-shrink: 0;
+  z-index: 20;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.bezel-left, .bezel-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bezel-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--text-readout);
+  letter-spacing: 0.5px;
+}
+
+.bezel-tag {
+  background: var(--eoc-canvas);
+  border: 1px solid var(--eoc-line);
+  color: var(--text-secondary);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+}
+
+.telemetry-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  border-left: 1px solid var(--eoc-line);
+  padding-left: 14px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-dot--nominal   { background: var(--signal-nominal); }
+.status-dot--offline   { background: var(--signal-hazard); }
+.status-dot--interlock {
+  background: var(--signal-interlock);
+  animation: blink-alert 1s ease infinite;
+}
+
+@keyframes blink-alert {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.2; }
+}
+
+/* ── Three-Bay Tactical Command Grid ────────────────────────────────────── */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr 420px;
+  flex: 1;
+  overflow: hidden;
+  background: var(--eoc-line); /* 1px gaps act as grid dividers */
+  gap: 1px;
+}
+
+.bay-container {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--eoc-canvas);
+  min-width: 0;
+  height: 100%;
+}
+
+.bay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--eoc-bezel);
+  border-bottom: 1px solid var(--eoc-line);
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.bay-header-tag {
+  color: var(--text-readout);
+  background: var(--eoc-raised);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--eoc-line);
+  font-size: 10px;
+}
+
+/* ── Bay 1: Signal Intake & Triage (ActionBar) ──────────────────────────── */
+.intake-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 14px;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.intake-section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.scenario-injections {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inject-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--eoc-panel);
+  border: 1px solid var(--eoc-line);
+  color: var(--text-readout);
+  border-radius: var(--radius-xs);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.inject-btn:hover:not(:disabled) {
+  background: var(--eoc-raised);
+  border-color: var(--text-secondary);
+}
+
+.inject-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.inject-code {
+  color: var(--signal-interlock);
+  font-weight: 600;
+}
+
+.intake-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.telemetry-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 130px;
+  background: var(--eoc-input);
+  border: 1px solid var(--eoc-line);
+  border-radius: var(--radius-xs);
+  color: var(--text-readout);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 10px;
+  resize: none;
+  line-height: 1.5;
+  transition: border-color var(--transition);
+}
+
+.telemetry-textarea::placeholder {
+  color: var(--text-faint);
+}
+
+.telemetry-textarea:focus {
+  outline: none;
+  border-color: var(--eoc-line-hi);
+}
+
+.telemetry-textarea:disabled {
+  opacity: 0.4;
+}
+
+.intake-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.char-counter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Hide Next.js Development Indicator Badge */
+nextjs-portal,
+#next-build-indicator,
+[data-nextjs-toast],
+[data-nextjs-dialog-overlay] {
+  display: none !important;
+}
+
+.transmit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--text-readout);
+  border: 1px solid var(--text-readout);
+  color: var(--eoc-input);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.transmit-btn * {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.transmit-btn:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.transmit-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.transmit-btn--processing {
+  background: var(--eoc-panel);
+  border-color: var(--eoc-line);
+  color: var(--signal-interlock);
+}
+
+/* ── Bay 2: Tactical Situation Map (MapPanel) ───────────────────────────── */
+.map-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.map-surface-container {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #0d0f11;
+}
+
+.leaflet-map {
+  width: 100%;
+  height: 100%;
+}
+
+/* High-contrast hardware map overlay readouts */
+.map-telemetry-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 1000;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.telemetry-box {
+  background: rgba(26, 29, 32, 0.92);
+  border: 1px solid var(--eoc-line);
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.telemetry-val {
+  color: var(--text-readout);
+  font-weight: 600;
+}
+
+/* Custom Tactical Leaflet Markers */
+.tactical-marker-tag {
+  background: var(--eoc-bezel);
+  border: 1.5px solid;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.tactical-sos-marker {
+  background: var(--signal-hazard);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: var(--radius-xs);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 12px var(--signal-hazard);
+  animation: sos-beacon 1.5s ease infinite;
+}
+
+@keyframes sos-beacon {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.06); opacity: 0.85; }
+}
+
+/* Desaturated tactical tiles */
+.leaflet-tile {
+  filter: brightness(0.6) saturate(0.1) contrast(1.1);
+}
+.leaflet-container { background: var(--eoc-input) !important; }
+.leaflet-control-attribution {
+  background: rgba(17,19,21,0.9) !important;
+  color: var(--text-faint) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 9.5px !important;
+}
+.leaflet-control-attribution a { color: var(--text-muted) !important; }
+.leaflet-popup-content-wrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.leaflet-popup-content { margin: 0 !important; }
+.leaflet-popup-tip { background: var(--eoc-bezel) !important; }
+
+/* ── Bay 3: Dispatch Ledger & Verification Chain (AgentFeed) ────────────── */
+.ledger-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ledger-stream {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--eoc-line) transparent;
+}
+.ledger-stream::-webkit-scrollbar { width: 4px; }
+.ledger-stream::-webkit-scrollbar-thumb { background: var(--eoc-line); border-radius: 2px; }
+
+/* Console Idle State */
+.console-idle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+
+.idle-bezel-box {
+  border: 1px dashed var(--eoc-line);
+  padding: 16px 24px;
+  border-radius: var(--radius-sm);
+  background: var(--eoc-input);
+}
+
+.idle-status-text {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* CAD Chronological Ledger Entry */
+.ledger-entry {
+  background: var(--eoc-panel);
+  border: 1px solid var(--eoc-line);
+  border-radius: var(--radius-xs);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  border-left-width: 3px;
+  animation: snap-in 0.15s ease both;
+}
+
+@keyframes snap-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ledger-entry--nominal   { border-left-color: var(--signal-nominal); }
+.ledger-entry--interlock { border-left-color: var(--signal-interlock); }
+.ledger-entry--hazard    { border-left-color: var(--signal-hazard); }
+.ledger-entry--default   { border-left-color: var(--text-faint); }
+
+.entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--eoc-line-faint);
+}
+
+.entry-timestamp {
+  color: var(--text-faint);
+  font-size: 10.5px;
+}
+
+.entry-source {
+  font-weight: 700;
+  color: var(--text-readout);
+  letter-spacing: 0.5px;
+}
+
+.entry-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.entry-io-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.io-tag {
+  color: var(--text-faint);
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 28px;
+}
+
+.entry-thought-box {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--eoc-line-faint);
+  border-radius: 2px;
+  padding: 8px 10px;
+  margin-top: 4px;
+}
+
+.thought-label {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  border-bottom: 1px dashed var(--eoc-line-faint);
+  padding-bottom: 3px;
+}
+
+.thought-content {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-readout);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+.io-val-input {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+/* ── Signature Element: Safety Interlock Bar ────────────────────────────── */
+.safety-interlock-bar {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid var(--signal-interlock);
+  border-left: 4px solid var(--signal-interlock);
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  margin: 4px 0;
+  animation: snap-in 0.2s ease;
+}
+
+.interlock-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--signal-interlock);
+  font-weight: 700;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.interlock-reason {
+  color: var(--text-readout);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+/* ── Signature Element: Verified Print-Ready Field Directive ────────────── */
+.field-directive-box {
+  background: var(--eoc-input);
+  border: 1px solid var(--signal-nominal);
+  border-left: 4px solid var(--signal-nominal);
+  border-radius: var(--radius-xs);
+  margin-top: 6px;
+  overflow: hidden;
+  animation: snap-in 0.25s ease;
+}
+
+.directive-header {
+  background: rgba(16, 185, 129, 0.12);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--eoc-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--signal-nominal);
+}
+
+.directive-content {
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-readout);
+  white-space: pre-wrap;
+  line-height: 1.6;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+/* Processing Pulse Telemetry */
+.processing-telemetry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--eoc-panel);
+  border: 1px solid var(--eoc-line);
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--signal-interlock);
+}
+
+.telemetry-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--eoc-line);
+  border-top-color: var(--signal-interlock);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Responsive Adaptation ──────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 55vh auto;
+    overflow-y: auto;
+  }
+  html, body { overflow: auto; }
+  .app-shell { height: auto; min-height: 100vh; }
+  .map-panel { min-height: 450px; }
+  .bezel-right { display: none; }
+}
